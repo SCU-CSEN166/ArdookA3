@@ -95,6 +95,9 @@
 - **What runs end-to-end now?** [Describe exactly.]
        - We currently have the inputs from the Ardook spreadsheet and were able to use fit and the text prompt to decipher the relevance score values.
 - **How to run it:** [Commands, dependencies, configuration; refer to Setup below.]
+      -  Download the files from github
+     - When it comes to TTP4SI_SimLM_model, use Google Colab to run with CPU computing resources. Also make sure to change the file path, before running the code (this applies to the model, baseline, and baseline-revised versions).
+     - <img width="845" height="83" alt="Screenshot 2026-11-12 at 1 57 00 PM" src="https://github.com/user-attachments/assets/938e43bc-7281-4337-95d3-73f553d71db1" />
 
 - **Model(s) and data actually used:** [Names, versions, links, and any changes from the plan.]
     - Used SimLM model to help with generating the relevance score: https://huggingface.co/intfloat/simlm-msmarco-reranker
@@ -133,7 +136,7 @@ The existing SimLM checkpoint produced:
 
 | System / version | Metric 1 (Accuracy) | Metric 2 (Precision)| Metric 3 (Recall) | Notes |
 |---|---:|---:|---:|---|
-| SimLM Baseline | 62.16% | 30%| 30% | The accuracy was above the 60% threshold so it was successful for the baseline. However, the precision and recall values were on the lower side. This implies that model's strength is identifying similar keywords, but when faced with comparing it to the Ardook profile that is where the model struggles to find matching grants.|
+| SimLM | 62.16% | 30%| 30% | The accuracy was above the 60% threshold so it was successful for the baseline. However, the precision and recall values were on the lower side. This implies that model's strength is identifying similar keywords, but when faced with comparing it to the Ardook profile that is where the model struggles to find matching grants.|
 
 The embedding-ranking follow-up produced:
 
@@ -147,9 +150,14 @@ treated as a direct numerical model-to-model comparison. Within the controlled
 embedding experiment, MiniLM performed better than BGE by 0.241376 NDCG@5 and
 0.400000 Precision@5.
 
+Mini LM Eligibility Training- Current evaluation
+<img width="618" height="301" alt="image" src="https://github.com/user-attachments/assets/5a9a8ae2-f8a5-4af8-aece-deaaafe73fad" />
+
+
 ### Successes, failures, and interpretation
 | Example / category | Expected behavior | Actual behavior | Success or failure? | Likely reason |
 |---|---|---|---|---|
+| SimLM predictions| Calculates predictions based on the relevance scores from the SimLM model | Produces predictions/percentage values for the top 10 eligible grants| Success | The reason being is that the prediction values are mainly based on the prompt of the model which influences these outputs. |
 | MiniLM primary top five | Excellent and Strong eligible/open grants should appear first. | All five top-ranked grants were Excellent or Strong, producing Precision@5 of 1.0. | Success | MiniLM represented the hypothetical mission and permitted grant descriptions effectively on this synthetic test pool. |
 | BGE primary top five | BGE should place the same highly relevant grants near the top. | BGE placed one Moderate and one Weak grant in its top five, producing Precision@5 of 0.6. | Partial failure | The short, requirement-heavy permitted text may not provide enough neutral purpose detail for BGE's representation. |
 | Unfiltered ranking | Relevant grants should rank highly, but hard constraints still need separate checking. | Both models placed two Ineligible grants and one non-open grant in their unfiltered top five. | Expected limitation | Embedding similarity measures themes, not geography, applicant restrictions, deadlines, or availability. |
@@ -164,7 +172,7 @@ embedding experiment, MiniLM performed better than BGE by 0.241376 NDCG@5 and
 |---|---|---|---|---|
 | Olivia | I worked on normalizing the score values from last week, created prediction values for the model, and developed the evaluation metrics as well. | partially, the accuracy was above the goal threshold but precision and recall were not| https://colab.research.google.com/drive/17F2tcFgMOSILFkfg9LDv9CIuKJQ7tjf9?usp=sharing|Combine the results from the summarization model into the input of the SimLM model to create a single baseline. As well as, look into ways to improve the precision and recall outputs too.|
 | David | Prepared and validated the 200-row synthetic dataset and predefined 160/40 split; implemented and ran the leakage-safe MiniLM-versus-BGE ranking evaluation; calculated NDCG@5, Precision@5, and Spearman; exported rankings; analyzed failures; and added 12 tests and reproducibility documentation. | Worked for the synthetic held-out evaluation; MiniLM outperformed BGE, but real-world accuracy remains unverified. | [`results/model_comparison_report.md`](results/model_comparison_report.md), [`results/model_comparison_metrics.csv`](results/model_comparison_metrics.csv), and [`tests/test_grant_comparison.py`](tests/test_grant_comparison.py) | Add a separately verified eligibility stage and evaluate on independently labeled real grants. |
-
+|Naomi| I was out sick this week but worked on improving the training data for the eligibility testing code and ran it to see an improved accuracy compared to a zero shot program|partly worked|See sentences.csv |Data needs further refining, Ardook comparison profile needs more details|
 ---
 
 ## Week 8 — Stress-Test: Reliability on Hidden Data
@@ -205,6 +213,7 @@ method, scores, threshold, and limitations are in the
 and [`evaluation report`](results/bge_hidden_test_evaluation_report.md) were
 generated after label release.
 
+
 | Failure case / category | What went wrong | Possible cause | Severity / user impact | Proposed fix |
 |---|---|---|---|---|
 | Grant 6 false positive | IOM ELEVATE was predicted Good but labeled Bad because it is restricted to SMEs in specific Armenian border regions. | BGE recognized business and vulnerable-group language but did not enforce the geographic eligibility constraint. | High: the system can recommend grants Ardook cannot apply for. | Add a verified rules/extraction stage for geography and applicant type before semantic ranking. |
@@ -231,29 +240,34 @@ generated after label release.
 **Deliverable during Week 10 Lab:** Document peer-testing feedback, Responsible AI concerns, changes made in response, and the final runnable system. Submit the final project report as instructed.
 
 ### Peer testing
-- **Team evaluated:** [Team ID]
-- **One thing that worked well:** [Evidence]
-- **One meaningful failure:** [Reproduction steps or example]
-- **One actionable recommendation:** [Specific fix]
-- **Feedback received from another team:** [Summary]
+- **Team evaluated:** ArdookA2
+- **One thing that worked well:** One thing that worked well is that when testing the model with the synthetic data. Their model was more accurate than our own model in regards to the evaluation metrics.
+<img width="1486" height="816" alt="Screenshot 2026-11-19 at 3 22 57 PM" src="https://github.com/user-attachments/assets/80450c8e-7d8a-4070-9caf-77a40b24e530" />
+
+- **One meaningful failure:**  A meaningful failure is that when we initially tested the local frontend and inputted the Ardook data, it said that the model didn’t exist. The reason being is that a command line is required to add the hugging face model before to doing the frontend section.
+<img width="3020" height="976" alt="Screenshot 2026-11-19 at 2 58 07 PM" src="https://github.com/user-attachments/assets/05eb0045-5c19-4ce2-9dcb-ad2eb8c1f0e2" />
+
+- **One actionable recommendation:** One actionable recommendation is to have clear instructions on how to run the local frontend all in one place within the readme so it's easier to access. They should have step by step instructions starting from cloning the repo going all the way to access the front end, specifically they should mention how to open the frontend when the model is already installed.
+- **Feedback received from another team:** The instructions were clear and the models mainly ran smoothly. However, when they tried to test it with the  synthetic data for the eligibility portion of our project, there was no output or there were no logs it only errored out. In addition to that, they mentioned that when using Wave it takes time to reserve GPU computing resources. An area of improvement is to make our program more universal when it comes to the types of inputs the data takes.
+
 
 ### Responsible AI assessment
-- **Potential harms or affected users:** [Who could be affected and how?]
-- **Privacy and data handling:** [How sensitive information is protected]
-- **Reliability and unsupported claims:** [How outputs are verified or uncertainty is communicated]
-- **Fairness, accessibility, and usability:** [Relevant concerns and tests]
-- **Human oversight:** [Where a human should review or correct outputs]
-- **Remaining limitations:** [What should not be trusted or deployed yet]
+- **Potential harms or affected users:** A false positive could cause Ardook to waste time on an ineligible grant, while a false negative could hide a useful opportunity. The BGE hidden test produced two false positives and one false negative.
+- **Privacy and data handling:** The instructor-provided hidden workbooks remain local and are not included in this Week 9 change. The README references only the existing evaluation summary.
+- **Reliability and unsupported claims:** BGE correctly classified 7 of 10 hidden grants, which is useful evidence but too small a sample for a broad real-world accuracy claim.
+- **Fairness, accessibility, and usability:** Restrictions involving location, organization type, ownership, and revenue must be checked explicitly instead of inferred from general semantic similarity.
+- **Human oversight:** A person should verify the official grant source and all eligibility requirements before acting on a recommendation.
+- **Remaining limitations:** BGE combines thematic similarity and eligibility into one score, even though they are different decisions. A separate eligibility stage is still needed.
 
 ### Final improvements and outcomes
 | Feedback / issue | Change made | Worked? (Yes / Partly / No) | Evidence | Remaining limitation |
 |---|---|---|---|---|
-| [Issue] | [Change] | [Status] | [Link or metric] | [Limitation] |
+| BGE missed hard eligibility restrictions | Added a Responsible AI review and proposed checking eligibility before semantic ranking | Yes as a documented safety improvement | [`bge_hidden_test_evaluation_report.md`](bge_hidden_test_evaluation_report.md): 2 false positives and 1 false negative | The separate eligibility checker still needs to be implemented and tested |
 
 ### Individual contributions during that week
 | Member | Final implementation / evaluation / documentation contribution | Result (worked / partly / failed) | Evidence | Reflection / remaining work |
 |---|---|---|---|---|
-| [Name] | [Specific work] | [Status] | [Link] | [Reflection] |
+| David | Reviewed the BGE hidden-test errors, documented potential harms and model limitations, and defined where human review is required. | Completed | [`bge_hidden_test_evaluation_report.md`](bge_hidden_test_evaluation_report.md) | Similarity ranking should be combined with a separately tested eligibility stage. |
 
 
 
@@ -272,6 +286,33 @@ generated after label release.
 ---
 
 ## Setup and Reproducibility (keep updated)
+
+## Eligibility.ipynb-specific instructions 
+
+Note: For running Eligibility.ipynb and the training pass ipnyb, you can upload the notebooks to SCU
+OnDemand WAVE. I usually reserve 1 GPU. The notebooks include installation checks for the models and related 
+software, alongside instructions on which cells to run. 
+
+The CSV file, "train test with synth" contains the training data. You can add and adjust the labeling of the
+data to change how MiniLM calculates its weights for sentence recognition. 
+
+IMPORTANT: In order for the model to read the training data, rename the file to "sentences.csv" and place it under labels/ folder. 
+I also may have uploaded the properly named csv file if I remembered to update that here as well. 
+
+## Eligibility: How to run
+
+Once the weights from the train_first_pass_Rev1.ipynb have been saved, run grant_eligibility.ipynb in WAVE (same session)
+
+- Rename GRANT_PATH to a grant txt file you want the eligibility checker to evaluate.
+
+ Jupyter Lab file structure:
+
+├── grants/      #put any grant txt files in here
+├── labels/      # this folder will be auto-generated by the code and create a "to_label.csv" this is where you place "sentences.csv" 
+grant_eligibility.ipynb
+grant_utils.py
+train_first_passRev1.ipynb 
+  
 
 ### Requirements
 
