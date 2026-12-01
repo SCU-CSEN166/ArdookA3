@@ -314,7 +314,8 @@ grant_eligibility.ipynb
 grant_utils.py
 train_first_passRev1.ipynb 
   
-### SimLM Model Instructions 
+## SimLM Model Instructions 
+
 To run the TTP4SI_SimLM model_revisedfinal, use Google Colab with CPU runtime. 
  - Important changes to make before testing the code:
      - Change the file_path so it matches the Ardook_data file that's downloaded  
