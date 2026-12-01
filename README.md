@@ -232,7 +232,7 @@ generated after label release.
 | Member | Work completed | Result (worked / partly / failed) | Evidence | Next step |
 |---|---|---|---|---|
 | David | Implemented the BGE-only hidden-test classifier, calibrated its threshold without hidden labels, submitted all 10 predictions, joined the released labels by grant ID, computed the confusion matrix and verified metrics, and analyzed all three errors. | Completed; BGE classified 7 of 10 correctly, with 70.0% accuracy and 72.7% F1. | [`results/hidden_test_outputs.csv`](results/hidden_test_outputs.csv), [`results/hidden_test_bge_label_comparison.csv`](results/hidden_test_bge_label_comparison.csv), and [`results/bge_hidden_test_evaluation_report.md`](results/bge_hidden_test_evaluation_report.md) | Add a separate eligibility checker and human review for borderline cases. |
-
+|Olivia |I worked on improving the precision and recall scores in the SimLM model. I did this by experimenting with the prompts I used to generate the relevance scores and being more specific in regards to the type of grants Ardook offers.|Partly, the accuracy scores increased to 72.97% while the precision and recall scores improved significantly by 20% leading to a result of 50% in value. However, the precision and recall scores are still below the goal threshold we wanted to attain. |https://colab.research.google.com/drive/17U42zfK--4KaRpuFYHC9Rnf4bdeD64PD?usp=sharing|Continue to work on the SimLM model to improve the precision and recall values.|
 ---
 
 ## Week 9 — Responsible AI, Peer Testing, and Final Delivery
