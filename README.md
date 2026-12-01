@@ -178,7 +178,6 @@ Mini LM Eligibility Training- Current evaluation
 ## Week 8 — Stress-Test: Reliability on Hidden Data
 
 **Deliverable during Week 9 Lab:** Hidden-test results (as provided by the TA), analysis of at least three important failure cases, and a prioritized improvement plan.
-
 | Failure case / category | What went wrong | Possible cause | Severity / user impact | Proposed fix |
 |---|---|---|---|---|
 | [Case 1] | [Observation] | [Hypothesis] | [Impact] | [Fix] |
