@@ -318,9 +318,9 @@ train_first_passRev1.ipynb
 
 To run the TTP4SI_SimLM model_revisedfinal, use Google Colab with CPU runtime. 
  - Important changes to make before testing the code:
-     - Change the file_path so it matches the Ardook_data file that's downloaded  
+     - Change the file_path line so it matches the Ardook data file downloaded on your computer  
      - <img width="2268" height="146" alt="image" src="https://github.com/user-attachments/assets/d580db62-286c-49df-8f20-81f34c686f3f" />
-     - Optional: can change the alt_path to test different types of input data
+- Optional Changes: can change the alt_path to test different types of input data
      - <img width="1247" height="148" alt="Screenshot 2026-11-30 at 11 58 50 PM" src="https://github.com/user-attachments/assets/bc1e7bbe-fb95-4a32-8ecf-7ea6f5ee02c6" />
 
 ### Requirements
