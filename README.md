@@ -178,21 +178,60 @@ Mini LM Eligibility Training- Current evaluation
 ## Week 8 — Stress-Test: Reliability on Hidden Data
 
 **Deliverable during Week 9 Lab:** Hidden-test results (as provided by the TA), analysis of at least three important failure cases, and a prioritized improvement plan.
+
+- **Submitted system version / commit:** `experiment/bge-vs`; prediction commit `02ffe7e`, released-label evaluation commit `ab365cd`
+- **Hidden-test metrics and leaderboard result:** After the professor released the labels, BGE achieved **70.0% accuracy, 66.7% precision, 80.0% recall, and 72.7% F1**, with Good as the positive class. The confusion matrix contains 4 true positives, 2 false positives, 3 true negatives, and 1 false negative.
+- **Difference from development results:** The binary threshold `0.518063154` was selected only from the 160 synthetic `Train` rows, where calibration produced accuracy `0.468750`, precision `0.458599`, recall `1.000000`, and F1 `0.628821`. On the hidden set, accuracy, precision, and F1 were higher, while recall decreased because one truly Good grant fell below the threshold. The small 10-grant sample and synthetic-to-real transfer prevent broad generalization.
+
+### Hidden-test submission
+
+Only `BAAI/bge-small-en-v1.5` was used. The model received `Program`, `Type`,
+and `Core Requirements`; deadlines and current status were excluded as directed.
+Scores at or above the frozen threshold map to Relevant/Good, and lower scores
+map to Not relevant/Bad.
+
+| Grant ID | BGE prediction | Released label | Correct? |
+|---:|---|---|---|
+| 1 | Good | Good | Yes |
+| 2 | Bad | Bad | Yes |
+| 3 | Bad | Bad | Yes |
+| 4 | Good | Good | Yes |
+| 5 | Good | Good | Yes |
+| 6 | Good | Bad | No — false positive |
+| 7 | Bad | Good | No — false negative |
+| 8 | Good | Bad | No — false positive |
+| 9 | Bad | Bad | Yes |
+| 10 | Good | Good | Yes |
+
+The TA-format submission is in
+[`results/hidden_test_outputs.csv`](results/hidden_test_outputs.csv), and the
+method, scores, threshold, and limitations are in the
+[`BGE hidden-test report`](results/bge_hidden_test_report.md). The verified
+[`confusion matrix`](results/hidden_test_bge_confusion_matrix.csv),
+[`evaluation metrics`](results/hidden_test_bge_evaluation_metrics.csv),
+[`per-grant label comparison`](results/hidden_test_bge_label_comparison.csv),
+and [`evaluation report`](results/bge_hidden_test_evaluation_report.md) were
+generated after label release.
+
+
 | Failure case / category | What went wrong | Possible cause | Severity / user impact | Proposed fix |
 |---|---|---|---|---|
-| [Case 1] | [Observation] | [Hypothesis] | [Impact] | [Fix] |
-| [Case 2] | [Observation] | [Hypothesis] | [Impact] | [Fix] |
-| [Case 3] | [Observation] | [Hypothesis] | [Impact] | [Fix] |
+| Grant 6 false positive | IOM ELEVATE was predicted Good but labeled Bad because it is restricted to SMEs in specific Armenian border regions. | BGE recognized business and vulnerable-group language but did not enforce the geographic eligibility constraint. | High: the system can recommend grants Ardook cannot apply for. | Add a verified rules/extraction stage for geography and applicant type before semantic ranking. |
+| Grant 8 false positive | D-Prize was predicted Good but labeled Bad because it funds distribution of proven poverty interventions rather than AI/data products. | Broad social-impact similarity outweighed the more specific mismatch in funded activity. | Medium: thematic overlap can hide a program-purpose mismatch. | Represent required activities separately and require both eligibility and purpose fit. |
+| Grant 7 false negative | TiE Women was predicted Bad but labeled Good; its score `0.481710` fell below the synthetic threshold. | The synthetic calibration threshold did not transfer perfectly to a real woman-founded startup competition. | Medium: a viable opportunity could be missed. | Send low-margin cases to human review and recalibrate only on future labeled development data, not this submitted test set. |
 
 ### Changes attempted after stress-testing
 | Change | Worked? (Yes / Partly / No) | Evidence | Keep, revise, or revert? |
 |---|---|---|---|
-| [Change] | [Status] | [Result] | [Decision] |
+| BGE-only binary threshold calibrated before hidden inference | Partly | Produced all 10 required binary predictions, but synthetic calibration accuracy was only 46.9%. | Keep as the submitted baseline; replace with a two-stage eligibility-plus-relevance design later. |
+| Ignore deadlines and status | Yes | Neither field enters the BGE document text, matching the professor's instructions. | Keep for this hidden evaluation. |
+| TA-compatible `grant_id,label,reason` output | Yes | `results/hidden_test_outputs.csv` contains exactly IDs 1–10 and Relevant/Not relevant labels. | Keep for grading. |
+| Released-label evaluation | Yes | Joined predictions and labels by grant ID and computed a 4 TP / 2 FP / 3 TN / 1 FN confusion matrix plus accuracy, precision, recall, and F1. | Keep; use the three errors to design the next eligibility-plus-fit system. |
 
 ### Individual contributions during that week
 | Member | Work completed | Result (worked / partly / failed) | Evidence | Next step |
 |---|---|---|---|---|
-| [Name] | [Specific work] | [Status] | [Link] | [Next step] |
+| David | Implemented the BGE-only hidden-test classifier, calibrated its threshold without hidden labels, submitted all 10 predictions, joined the released labels by grant ID, computed the confusion matrix and verified metrics, and analyzed all three errors. | Completed; BGE classified 7 of 10 correctly, with 70.0% accuracy and 72.7% F1. | [`results/hidden_test_outputs.csv`](results/hidden_test_outputs.csv), [`results/hidden_test_bge_label_comparison.csv`](results/hidden_test_bge_label_comparison.csv), and [`results/bge_hidden_test_evaluation_report.md`](results/bge_hidden_test_evaluation_report.md) | Add a separate eligibility checker and human review for borderline cases. |
 
 ---
 
