@@ -268,6 +268,7 @@ generated after label release.
 | Member | Final implementation / evaluation / documentation contribution | Result (worked / partly / failed) | Evidence | Reflection / remaining work |
 |---|---|---|---|---|
 | David | Reviewed the BGE hidden-test errors, documented potential harms and model limitations, and defined where human review is required. | Completed | [`bge_hidden_test_evaluation_report.md`](bge_hidden_test_evaluation_report.md) | Similarity ranking should be combined with a separately tested eligibility stage. |
+|Naomi | Still out sick, couldn't work much besides updating the readMe with previous week's work |---|---|---|
 
 
 
