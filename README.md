@@ -263,12 +263,14 @@ generated after label release.
 | Feedback / issue | Change made | Worked? (Yes / Partly / No) | Evidence | Remaining limitation |
 |---|---|---|---|---|
 | BGE missed hard eligibility restrictions | Added a Responsible AI review and proposed checking eligibility before semantic ranking | Yes as a documented safety improvement | [`bge_hidden_test_evaluation_report.md`](bge_hidden_test_evaluation_report.md): 2 false positives and 1 false negative | The separate eligibility checker still needs to be implemented and tested |
+|Improve universality of the input that the program takes | With the SimLM model, I added a function that accepts different types of raw files | Yes |https://colab.research.google.com/drive/1TwGP7pLPVEI47oidl6gPidBMWpHtwIAl?usp=sharing | Have to ensure that the different file types works when calculating the evaluation metrics |
 
 ### Individual contributions during that week
 | Member | Final implementation / evaluation / documentation contribution | Result (worked / partly / failed) | Evidence | Reflection / remaining work |
 |---|---|---|---|---|
 | David | Reviewed the BGE hidden-test errors, documented potential harms and model limitations, and defined where human review is required. | Completed | [`bge_hidden_test_evaluation_report.md`](bge_hidden_test_evaluation_report.md) | Similarity ranking should be combined with a separately tested eligibility stage. |
 |Naomi | Still out sick, couldn't work much besides updating the readMe with previous week's work |---|---|---|
+| Olivia | Documented the feedback from the other team in the peer testing portion of the README. Also, tested the SimLM model with the synthetic data to help improve precision and recall scores along with experimented with different file types too | Worked | https://colab.research.google.com/drive/1TwGP7pLPVEI47oidl6gPidBMWpHtwIAl?usp=sharing| Through this process, I learned about the importance of universality when it comes to making data inputs more accessible to the user. The SimLM model mainly had spreadsheets as the primary input and was only tested on the Ardook data so the accuracy was higher but was more biased. However, when testing it on synthetic data and various inputs, I noticed that with larger datasets the precision increased but the recall varied. This can be due to the amount of noise added while more data is accepted.
 
 
 
