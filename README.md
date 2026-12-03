@@ -110,8 +110,16 @@ While testing the models, there were some limitations along the way.
 - **Example 2:** Input: [non-sensitive example] → Output: [result]
 
 - Mini LM Eligibility Training- Current evaluation
+
+  Input = a grant text file, ex. "grantExample.txt" , output = the following data.
 <img width="618" height="301" alt="image" src="https://github.com/user-attachments/assets/5a9a8ae2-f8a5-4af8-aece-deaaafe73fad" />
 
+Additionally, training data took in a labelled CSV (sentences.csv) and outputted accuracy checks like this:
+location   (11 of 83 test sentences are real requirements)
+  zero-shot  recall 1.00  precision 0.50  f1 0.67  accuracy 0.87
+  trained    recall 0.91  precision 0.50  f1 0.65  accuracy 0.87
+  Missed by trained model (1):
+    - "impact in the targeted application areas."
 
 ### Attempts and outcomes
 | Attempt / change | Worked? (Yes / Partly / No) | Evidence (output, metric, link) | What we learned / next step |
@@ -453,7 +461,6 @@ proof of real-world performance. See the
 
 note- after making some edits to the training data, the accuracy of the training appears to have gotten worse. Oops. 
 
-
 ======================================================================
 location   (11 of 83 test sentences are real requirements)
   zero-shot  recall 1.00  precision 0.50  f1 0.67  accuracy 0.87
@@ -471,6 +478,51 @@ business_type   (24 of 83 test sentences are real requirements)
     - "The founder or co-founder must be the woman and will (if selected) participate"
     - "also currently hold a top management position (CEO, CTO, CSO or equivalent)"
     - "of the shares in the CAP table (capitalisation table) of the company."
+
+
+##Eligibility Results on file evaluations:
+
+======================================================================
+1) Location
+Ardook claim: A for-profit company based in Armenia and US United States is eligible to apply.
+Verdict: likely met   (rough likelihood 0.96)
+Evidence found by: trained first pass
+  - "Applicants must be for-profit companies registered in the United States or Armenia."
+    pass-1 score 0.62 | entail 0.98 | contradict 0.00 | neutral 0.02
+  - "Applicants must be at least 18 years old."
+    pass-1 score 0.56 | entail 0.00 | contradict 0.01 | neutral 0.98
+  - "Applications must be submitted through the official online portal by March 31, 2027."
+    pass-1 score 0.45 | entail 0.00 | contradict 0.00 | neutral 0.99
+  - "Nonprofit organizations and government agencies are not eligible for this grant."
+    pass-1 score 0.41 | entail 0.00 | contradict 0.07 | neutral 0.93
+  - "Companies must have been operating for fewer than five years at the time of application."
+    pass-1 score 0.38 | entail 0.00 | contradict 0.01 | neutral 0.99
+
+======================================================================
+2) Business type / length of operation
+Ardook claim: A early-stage startup that is a for-profit company, founded in 2023, is eligible to apply.
+Verdict: likely NOT met   (rough likelihood 0.25)
+Evidence found by: trained first pass
+  - "Companies must have been operating for fewer than five years at the time of application."
+    pass-1 score 0.67 | entail 0.00 | contradict 0.50 | neutral 0.49
+  - "Nonprofit organizations and government agencies are not eligible for this grant."
+    pass-1 score 0.60 | entail 0.00 | contradict 0.14 | neutral 0.86
+
+======================================================================
+3) Preferred audience
+Ardook claim: A women-led company working on data and AI tools for small businesses and household environment related dataset gathering is the kind of applicant this grant is meant for.
+Verdict: unclear - needs a human check   (rough likelihood 0.48)
+Evidence found by: trained first pass
+  - "Priority will be given to women-led businesses and founders from underrepresented groups."
+    pass-1 score 0.80 | entail 0.00 | contradict 0.00 | neutral 0.99
+  - "We especially welcome projects that use data or artificial intelligence to help small businesses."
+    pass-1 score 0.55 | entail 0.00 | contradict 0.00 | neutral 1.00
+  - "Early-stage startups, including pre-revenue companies, are encouraged to apply."
+    pass-1 score 0.53 | entail 0.00 | contradict 0.01 | neutral 0.99
+  - "Projects focused on environmental data collection are also a strong fit for this program."
+    pass-1 score 0.51 | entail 0.00 | contradict 0.00 | neutral 1.00
+  - "The Brightpath Foundation is a fictional organization created for testing purposes."
+    pass-1 score 0.46 | entail 0.00 | contradict 0.05 | neutral 0.95
 
 ======================================================================
 audience   (26 of 83 test sentences are real requirements)
