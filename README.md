@@ -109,6 +109,10 @@
   
 - **Example 2:** Input: [non-sensitive example] → Output: [result]
 
+- Mini LM Eligibility Training- Current evaluation
+<img width="618" height="301" alt="image" src="https://github.com/user-attachments/assets/5a9a8ae2-f8a5-4af8-aece-deaaafe73fad" />
+
+
 ### Attempts and outcomes
 | Attempt / change | Worked? (Yes / Partly / No) | Evidence (output, metric, link) | What we learned / next step |
 |---|---|---|---|
@@ -150,8 +154,6 @@ treated as a direct numerical model-to-model comparison. Within the controlled
 embedding experiment, MiniLM performed better than BGE by 0.241376 NDCG@5 and
 0.400000 Precision@5.
 
-Mini LM Eligibility Training- Current evaluation
-<img width="618" height="301" alt="image" src="https://github.com/user-attachments/assets/5a9a8ae2-f8a5-4af8-aece-deaaafe73fad" />
 
 
 ### Successes, failures, and interpretation
