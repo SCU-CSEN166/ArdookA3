@@ -14,7 +14,7 @@
 [Explain where authorized data can be accessed. Do not commit personal information, private WhatsApp exports, API keys, credentials, or restricted grant/application records. Use synthetic or anonymized examples in the README.]
 
 ### Known limitations
-While testing the models, there were some limitations along the way.
+While testing the models, there were some limitations along the way. With the miniLM model, one limitation was having a universal way to extract the information from grants. While with the SimLM model, some limitations include the extreme reliance on certain aspects of the model specifically key wording in terms of creating the relevance scores and using excel functions to calculate the evaluation metrics. The BGE model was impacted by restrictions elgibility wise because it tended to confuse similarity with eligibility criteria created and struggled with handling synthetic data.
 
 ## Week 5 — Scope: Project Plan
 
@@ -107,8 +107,7 @@ While testing the models, there were some limitations along the way.
 <img width="137" height="235" alt="Screenshot 2026-11-10 at 7 25 37 PM" src="https://github.com/user-attachments/assets/5ccd526b-7b00-4b22-9f50-57e7baeee44a" />
 
   
-- **Example 2:** Input: [non-sensitive example] → Output: [result]
-
+- **Example 2:** 
 - Mini LM Eligibility Training- Current evaluation
 
   Input = a grant text file, ex. "grantExample.txt" , output = the following data.
