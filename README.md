@@ -108,6 +108,7 @@ python -m src.compare_grant_embeddings \
   --original data/raw/Original_Ardook_Grant_Tracker_37.csv \
   --mission config/hypothetical_mission.txt \
   --output-dir results/
+      -
       -  Download the files from github
      - When it comes to TTP4SI_SimLM_model, use Google Colab to run with CPU computing resources. Also make sure to change the file path, before running the code (this applies to the model, baseline, and baseline-revised versions).
      - <img width="845" height="83" alt="Screenshot 2026-11-12 at 1 57 00 PM" src="https://github.com/user-attachments/assets/938e43bc-7281-4337-95d3-73f553d71db1" />
