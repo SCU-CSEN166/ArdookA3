@@ -11,8 +11,6 @@
 ## Remember - Best Practices
 
 ### Data access and privacy
-[Explain where authorized data can be accessed. Do not commit personal information, private WhatsApp exports, API keys, credentials, or restricted grant/application records. Use synthetic or anonymized examples in the README.]
-
 Authorized data is primarily based on the user-configurable Ardook profile description. Currently only publically known information is used in the profile, but hypothetically if one was to expand the system to consider financial requirements, that data could be accessed but would require first being voluntarily disclosed in the code itself. The code currently doesn't track or record personal information as it only extracts from public data that has been manually inputted or synthetically generated (fake information). 
 
 ### Known limitations
