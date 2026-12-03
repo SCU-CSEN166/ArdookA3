@@ -95,6 +95,19 @@ While testing the models, there were some limitations along the way. With the mi
 - **What runs end-to-end now?** [Describe exactly.]
        - We currently have the inputs from the Ardook spreadsheet and were able to use fit and the text prompt to decipher the relevance score values.
 - **How to run it:** [Commands, dependencies, configuration; refer to Setup below.]
+       - In terminal once downloaded to run the BGA vs MiniLM comparison (copy and paste in terminal):
+       cd /Users/david/Documents/A3
+
+source .venv/bin/activate
+
+clear
+
+python -m src.compare_grant_embeddings \
+  --synthetic data/raw/Synthetic_Ardook_ML_Ready_200.csv \
+  --labels data/raw/Synthetic_Ardook_Ground_Truth_200.csv \
+  --original data/raw/Original_Ardook_Grant_Tracker_37.csv \
+  --mission config/hypothetical_mission.txt \
+  --output-dir results/
       -  Download the files from github
      - When it comes to TTP4SI_SimLM_model, use Google Colab to run with CPU computing resources. Also make sure to change the file path, before running the code (this applies to the model, baseline, and baseline-revised versions).
      - <img width="845" height="83" alt="Screenshot 2026-11-12 at 1 57 00 PM" src="https://github.com/user-attachments/assets/938e43bc-7281-4337-95d3-73f553d71db1" />
