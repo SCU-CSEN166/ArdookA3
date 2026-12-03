@@ -13,6 +13,8 @@
 ### Data access and privacy
 [Explain where authorized data can be accessed. Do not commit personal information, private WhatsApp exports, API keys, credentials, or restricted grant/application records. Use synthetic or anonymized examples in the README.]
 
+Authorized data is primarily based on the user-configurable Ardook profile description. Currently only publically known information is used in the profile, but hypothetically if one was to expand the system to consider financial requirements, that data could be accessed but would require first being voluntarily disclosed in the code itself. The code currently doesn't track or record personal information as it only extracts from public data that has been manually inputted or synthetically generated (fake information). 
+
 ### Known limitations
 While testing the models, there were some limitations along the way. With the miniLM model, one limitation was having a universal way to extract the information from grants. While with the SimLM model, some limitations include the extreme reliance on certain aspects of the model specifically key wording in terms of creating the relevance scores and using excel functions to calculate the evaluation metrics. The BGE model was impacted by restrictions elgibility wise because it tended to confuse similarity with eligibility criteria created and struggled with handling synthetic data.
 
