@@ -1,0 +1,150 @@
+grant_id,sentence,location,business_type,audience,hard_neg
+grant3Test,Open to women (18 years or older) whose business is at least 50% women-owned and based in the United States or Canada.,1,1,1,0
+grant3Test,"Eligible businesses include pre-revenue ventures, idea-stage startups, and revenue-generating nonprofit organizations.",0,1,1,0
+grant3Test,Nonprofits whose primary activity is charitable giving are not eligible.,0,1,0,0
+grant3Test,Applicants must complete the official online application.,0,0,0,0
+grantTest,Women TechEU targets early-stage women-led deep tech startups.,0,1,1,0
+grantTest,"specific criteria and conditions are outlined, establishing eligibility for potential",0,0,0,0
+grantTest,Here are the key definitions that guide the selection of beneficiaries:,0,0,0,0
+grantTest,The founder or co-founder must be the woman and will (if selected) participate,0,1,1,0
+grantTest,We consider a woman co-founder if she acquired shares,0,0,1,0
+grantTest,from the company within one year from the date of registration of the company.,0,1,0,0
+grantTest,2.Women leadership: Women legally recognised as founders or co-founders of,0,0,1,0
+grantTest,the company (see above).,0,0,0,0
+grantTest,The founder or co-founder of the company must,0,0,0,0
+grantTest,"also currently hold a top management position (CEO, CTO, CSO or equivalent)",0,1,1,0
+grantTest,within the same company.,0,0,0,0
+grantTest,It will be also required that women hold at least 25%,0,0,1,0
+grantTest,of the shares in the CAP table (capitalisation table) of the company.,0,1,0,0
+grantTest,completing the CAP table if the founder or investor is a holding company owned,0,1,0,0
+grantTest,"by a single woman, please enter gender as woman, otherwise, select",0,0,1,0
+grantTest,Guidelines for applicants: Eligibility Strand,0,0,0,0
+grantTest,Project 101268687 Women TechEU 2 EIC - HORIZON-EIC-2025-WOMENTECH 12,0,0,0,0
+grantTest,3.Established country: the applicant must be established in an EU Member State,1,0,0,0
+grantTest,and their outermost regions or Horizon Europe Associated Country*.,1,0,0,0
+grantTest,List of Horizon Europe Associated Countries as published by the European,0,0,0,0
+grantTest,Commission on the submission date when the applicants submit their eligibility,1,0,0,0
+grantTest,"Eligible EU countries: Austria, Belgium, Bulgaria, Croatia, Republic of Cyprus, Czech",1,0,0,0
+grantTest,"Also Eligible EU countries: Republic, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Ireland, Italy,",1,0,0,0
+grantTest,"These are also Eligible Countries :Latvia, Lithuania, Luxembourg, Malta, Netherlands, Poland, Portugal, Romania, Slovakia, Slovenia, Spain and Sweden.",1,0,0,0
+grantTest,"Eligible associated countries: Albania, Armenia, Bosnia and Herzegovina, Egypt",1,0,0,0
+grantTest,"These locations are eligible: Faroe Islands, Georgia, Iceland, Israel, Kosovo, Moldova, Montenegro, North Macedonia,",1,0,0,0
+grantTest,"Eligible associated countries: Norway, Serbia, Switzerland, Tunisia, Türkiye, Ukraine and United Kingdom.",1,0,0,0
+grantTest,The legal entity must be registered for a minimum of six months and a,0,1,0,0
+grantTest,maximum of five years at the time of the eligibility cut-off date they are,0,1,0,0
+grantTest,"Under Horizon Europe, a 'startup' should be understood as an SME in the early stage of its life cycle, including those that are created as spin-offs",0,1,0,0
+grantTest,"from university research activities, which aims to find innovative",0,0,0,0
+grantTest,"solutions and scalable business models, and which is autonomous within",0,0,0,0
+grantTest,the meaning of Article 3 of the Annex to EU recommendation 2003/361:,0,0,0,0
+grantTest,"An ""autonomous enterprise"" is any enterprise which is not classified as a partner enterprise within the meaning of paragraph 2 or as a linked enterprise within the meaning of paragraph 3",0,1,0,0
+grantTest,▪ Employs fewer than 250 persons,0,1,0,0
+grantTest,"▪ Has an annual turnover not exceeding EUR 50 million, or an annual",0,1,0,0
+grantTest,balance sheet total not exceeding EUR 43 million,0,1,0,0
+grantTest,Early-stage refers to the phase of startup development,0,0,0,0
+grantTest,generally preceding the rapid growth phase.,0,0,0,0
+grantTest,"indication, the following criteria will be considered,",0,0,0,0
+grantTest,amongst other to define an early-stage startup:,0,1,0,0
+grantTest,Guidelines for applicants: Eligibility Strand,0,0,0,0
+grantTest,Project 101268687 Women TechEU 2 EIC - HORIZON-EIC-2025-WOMENTECH 13,0,0,0,0
+grantTest,Startups that have been established and operating for not more than 5 years counting backwards from the eligibility cut-off date,0,1,0,0
+grantTest,"Startups that have raised limited funding (less than 1M € in equity), and",0,1,1,0
+grantTest,"Startups are before reaching a high fidelity Minimum Viable Product,",0,1,1,0
+grantTest,currently in a development stage between TRL4 and TRL6 (both,0,1,0,0
+grantTest,Check this Self-assessment tool if you’re unsure of your TRL,0,0,0,0
+grantTest,Deep tech: Deep tech innovation aims to provide concrete solutions to our,0,0,1,0
+grantTest,societal problems by finding its source in a deep interaction with the most recent,0,0,1,0
+grantTest,scientific and technological advances and by seeking to produce a profound,0,0,0,0
+grantTest,impact in the targeted application areas.,1,0,0,0
+grantTest,"Sectors, which are most fertile for deep",0,0,0,0
+grantTest,Advanced Computing /Quantum Computing,0,0,1,0
+grantTest,"Aerospace, Automotive and Remote Sensing",0,0,1,0
+grantTest,"Artificial Intelligence and Machine Learning, including Big Data",0,0,1,0
+grantTest,"Biotechnology, Life Sciences and Agritech",0,0,1,0
+grantTest,"Communications and Networks, including 5G/6G",0,0,1,0
+grantTest,Cybersecurity and Data Protection,0,0,1,0
+grantTest,"Internet of Things, W3C, Semantic Web",0,0,1,0
+grantTest,"Sustainable Energy, Clean Technologies and Greentech",0,0,1,0
+grantTest,"Virtual Reality, Augmented Reality, Metaverse",0,0,1,0
+grantTest,"Web 3.0, including Blockchain, Distributed Ledgers, NFTs",0,0,1,0
+grantTest,Women TechEU welcomes applications from all deep tech fields of activity.,0,0,1,0
+grantTest,Using technology and being a deep tech company are very different concepts.,0,0,1,0
+grantTest,"startup which is adopting industry standard technologies or modifying content,",0,1,1,0
+grantTest,Guidelines for applicants: Eligibility Strand,0,1,0,0
+grantTest,Project 101268687 Women TechEU 2 EIC - HORIZON-EIC-2025-WOMENTECH 14,0,0,0,0
+grantTest,"materials, integration of existing components etc, does not meet the definition of a",0,0,0,1
+grantTest,"For way of example, the following are NOT deep tech:  eLearning platforms where the content is the innovative part and not the eCommerce apps where the innovation is the business model/pricing and not the technology.",0,1,0,1
+grantTest,Gaming apps which use industry standard components.,0,0,0,1
+grantTest,o Online information portals where the news and articles are the innovative,0,0,0,1
+grantTest,"If your deep tech innovation includes AI, please note that the stage of development of your AI will be the determining factor of whether you are eligible or not",0,0,0,0
+grantTest,There are 7 stages identified as follows:,0,0,0,0
+grantTest,Training of AI model with dataset,0,0,0,0
+grantTest,Testing / piloting of trained AI model,0,0,0,0
+grantTest,Refinement of AI model post testing / piloting,0,0,0,0
+grantTest,"Choosing stages (a), (b) or (c) will make your application ineligible as this would",0,0,0,0
+grantTest,mean that you are still too early in the actual AI development.,0,0,0,0
+grantTest2,Eligibility: The Sweepstakes is open only to qualifying small and medium sized businesses,0,0,0,0
+grantTest2,that meet the following requirements and may not be listed in the ineligible businesses below,0,0,0,0
+grantTest2,"In these Official Rules, the words “you,” “your,” ""Merchant,"" and “Business” also refer",0,0,0,0
+grantTest2,The owner of the Business must be a legal resident of the fifty (50) United States or the District of Columbia at the time of application.,0,0,0,0
+grantTest2,The owner of the Business must be at least eighteen (18) years of age,0,1,0,0
+grantTest2,The owner of the Business must be an authorized agent of the Business.,0,1,0,0
+grantTest2,The Business must be domiciled in the fifty (50) United States or the District of Columbia at the time of application,1,1,0,0
+grantTest2,"If the Business is a subsidiary of another larger business, the subsidiary and its parent company must be a U.S. owned and based entity. ",0,1,0,0
+grantTest2,The Business must be for-profit and in continuous operation selling a product or service for not less than six (6) months at the time of entry with a minimum of $500 revenue on the most recent month’s bank statement..,0,1,0,0
+grantTest2,"The Business must have an active business deposit account used primarily for business purposes and not for personal, family, or household purposes.",0,1,0,0
+grantTest2,"The Business must be currently active, lawful, have all necessary and required licenses and registrations as required by the state(s) in which it operates.",0,1,0,0
+grantTest2,The Business must not have defaulted on an account with Credibly.,0,1,0,1
+synth_g1_harborlight,The Harborlight Fund supports small businesses that strengthen local economies.,0,0,0,
+synth_g1_harborlight,"Applicants must be headquartered in California, Oregon, or Washington.",1,0,0,
+synth_g1_harborlight,Only for-profit businesses with fewer than 50 employees may apply.,0,1,0,
+synth_g1_harborlight,Businesses must have been in operation for at least two years.,0,1,0,
+synth_g1_harborlight,Priority is given to businesses owned by veterans or military spouses.,0,0,1,
+synth_g1_harborlight,The Harborlight Fund is headquartered in Seattle.,0,0,0,
+synth_g1_harborlight,Awards range from 5000 to 20000 dollars.,0,0,0,
+synth_g1_harborlight,"Funds may be used for equipment, marketing, or hiring.",0,0,0,
+synth_g1_harborlight,Sole proprietorships and LLCs registered in one of the eligible states are welcome to apply.,1,1,0,
+synth_g1_harborlight,Franchises and publicly traded companies are not eligible.,0,1,0,
+synth_g1_harborlight,Applications open on January 15 and close on February 28.,0,0,0,
+synth_g1_harborlight,Recipients will be announced at an event in Portland.,0,0,0,
+synth_g1_harborlight,All applicants must submit a one-page budget.,0,0,0,
+synth_g1_harborlight,We are especially interested in businesses serving rural communities.,0,0,1,
+synth_g2_northstar_ai,The Northstar AI for Good Grant funds early-stage projects that apply machine learning to social problems.,0,1,1,
+synth_g2_northstar_ai,This program is open to applicants from any country.,1,0,0,
+synth_g2_northstar_ai,"Eligible applicants include registered nonprofits, social enterprises, and for-profit startups.",0,1,0,
+synth_g2_northstar_ai,Startups must have raised less than one million dollars in outside funding.,0,1,0,
+synth_g2_northstar_ai,"Projects focused on education, public health, or climate are strongly preferred.",0,0,1,
+synth_g2_northstar_ai,We encourage applications from teams led by women and nonbinary founders.,0,0,1,
+synth_g2_northstar_ai,Each selected team will receive cloud computing credits and mentorship.,0,0,0,
+synth_g2_northstar_ai,"The program runs for six months, starting in September.",0,0,0,
+synth_g2_northstar_ai,Teams must include at least one technical member.,0,0,0,
+synth_g2_northstar_ai,Applicants based in countries under international sanctions cannot receive funds.,1,0,0,
+synth_g2_northstar_ai,Our review committee includes researchers from several universities.,0,0,0,
+synth_g2_northstar_ai,Past grantees have built tools for flood prediction and crop monitoring.,0,0,0,
+synth_g2_northstar_ai,Questions can be sent to the program team by email.,0,0,0,
+synth_g3_rivergate_community,The Rivergate Community Foundation offers capacity-building grants each spring.,0,0,0,
+synth_g3_rivergate_community,Applicants must be 501(c)(3) nonprofit organizations.,0,1,0,
+synth_g3_rivergate_community,"Organizations must serve residents of Cook County, Illinois.",1,0,1,
+synth_g3_rivergate_community,Organizations must have an annual operating budget under 500000 dollars.,0,1,0,
+synth_g3_rivergate_community,"Groups that primarily serve youth, seniors, or immigrant families will be given preference.",0,0,1,
+synth_g3_rivergate_community,For-profit businesses and individuals are not eligible.,0,1,0,
+synth_g3_rivergate_community,The foundation's office is located on the second floor of the Rivergate Library.,0,0,0,
+synth_g3_rivergate_community,Grant funds may not be used for political campaigns or lobbying.,0,0,0,
+synth_g3_rivergate_community,Organizations founded within the last year are not eligible.,0,1,0,
+synth_g3_rivergate_community,Grantees must submit a final report within twelve months.,0,0,0,
+synth_g3_rivergate_community,Site visits may be scheduled for finalists.,0,0,0,
+synth_g3_rivergate_community,Applicants outside the county may apply only if at least half of the people they serve live in Cook County.,1,0,0,
+synth_g3_rivergate_community,Translation help is available for applicants who need it.,0,0,0,
+synth_g4_lumen_women,The Lumen Women Founders Award recognizes innovative businesses started by women.,0,0,1,
+synth_g4_lumen_women,Applicants must be women who own at least 51 percent of the business.,0,0,1,
+synth_g4_lumen_women,"The business must be legally registered in the United States, Puerto Rico, or Guam.",1,1,0,
+synth_g4_lumen_women,Pre-revenue companies and companies earning under 250000 dollars per year are eligible.,0,1,0,
+synth_g4_lumen_women,Founders must be at least 18 years old at the time of application.,0,0,1,
+synth_g4_lumen_women,Ten winners will each receive 10000 dollars and a year of coaching.,0,0,0,
+synth_g4_lumen_women,"Businesses in technology, food, and consumer goods are especially encouraged to apply.",0,0,1,
+synth_g4_lumen_women,Nonprofits are not eligible for this award.,0,1,0,
+synth_g4_lumen_women,The award was first launched in 2015.,0,0,0,
+synth_g4_lumen_women,Winners will be featured in a national online showcase.,0,0,0,
+synth_g4_lumen_women,Applicants must answer three short essay questions.,0,0,0,
+synth_g4_lumen_women,International applicants are not eligible at this time.,1,0,0,
+synth_g4_lumen_women,"Judging is based on impact, creativity, and growth potential.",0,0,0,
+synth_g4_lumen_women,A woman-owned company based in Texas that has been operating for under three years would qualify.,1,1,1,
