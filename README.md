@@ -295,7 +295,7 @@ generated after label release.
 - [x] Responsible AI considerations and human oversight are discussed
 - [x] Every team member's contributions are documented for every week
 
-**Final commit / release:** [Commit hash or tag]
+**Final commit / release:** Final submission -commit 'dc82920'
 
 ---
 
