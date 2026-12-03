@@ -123,6 +123,7 @@
 | Member | What I personally implemented/tested | Result (worked / partly / failed) | Evidence (commit, PR, experiment) | Blocker / next step |
 |---|---|---|---|---|
 | [Name] | [Specific contribution] | [Status] | [Link] | [Next step] |
+| David | Researched online for real potential grant data other than the ones provided | Didn't go well | See Ardook synthetic data | Create synthetic data using LLM to begin training and testing |
 | Olivia | I tried to implement relevance scoring based on the data in the ardook spreadsheet | partly |https://colab.research.google.com/drive/10tfed4YgQFChgk21SibdX6NMZlkokp6t?usp=sharing|Continue to work on implentation specifically with output scores. |
 | Naomi | Attempted to check against core requirements in the spreadsheet against Ardook's profile via sentence similarity to try and get a relevant score | dropped/switching to different strategy | See Testing Models.ipynb | Changing strategy- use model to identify some set of eligibility-related statements |
 
